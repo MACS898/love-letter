@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Letter for You</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 28px 16px; color: #513d42;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(135deg, #fff4f1, #f8e5e8);
+    }
+    .wrap { width: min(100%, 680px); text-align: center; }
+    .eyebrow { letter-spacing: .18em; text-transform: uppercase; font: 11px Arial, sans-serif; color: #a27680; }
+    h1 { font-size: clamp(30px, 7vw, 46px); font-weight: normal; margin: 12px 0 24px; }
+    .envelope-button {
+      border: 0; background: transparent; cursor: pointer; padding: 12px;
+      color: inherit; font: inherit; width: 100%;
+    }
+    .envelope {
+      position: relative; width: min(100%, 390px); height: 235px; margin: auto;
+      background: #d99ca8; border-radius: 8px; box-shadow: 0 16px 35px #81545b30;
+      overflow: hidden;
+    }
+    .envelope:before {
+      content: ""; position: absolute; inset: 0;
+      background: #e9b9c1; clip-path: polygon(0 0, 50% 58%, 100% 0);
+      z-index: 2;
+    }
+    .envelope:after {
+      content: ""; position: absolute; inset: 0;
+      background: #cf8998; clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 3;
+    }
+    .heart {
+      position: absolute; z-index: 4; left: 50%; top: 52%; transform: translate(-50%, -50%);
+      color: #fff8f5; font-size: 35px;
+    }
+    .hint { margin: 18px 0 0; color: #8d6c73; font: 14px Arial, sans-serif; }
+    .letter {
+      display: none; text-align: left; margin: 28px auto 0; padding: clamp(22px, 5vw, 42px);
+      background: #fffdfb; border: 1px solid #f0dfe1; border-radius: 10px;
+      box-shadow: 0 12px 35px #81545b18; line-height: 1.85; white-space: pre-wrap;
+      font-size: 17px;
+    }
+    .letter.open { display: block; animation: appear .7s ease both; }
+    .letter h2 { text-align: center; font-weight: normal; margin: 0 0 24px; font-size: 26px; }
+    .letter-content { min-height: 100px; }
+    .signoff { margin-top: 24px; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .qr-area { margin: 46px auto 0; padding-top: 22px; border-top: 1px solid #e8cfd4; }
+    .qr-area h2 { font-weight: normal; font-size: 20px; }
+    #qrcode { display: inline-block; padding: 12px; background: white; border-radius: 8px; }
+    #qrcode img, #qrcode canvas { display: block; }
+    .small { font: 12px Arial, sans-serif; color: #678ef3; line-height: 1.6; }
+    .print { margin-top: 12px; border: 1px solid #58bdfc; border-radius: 22px; padding: 9px 18px; background: transparent; color: #373032; cursor: pointer; }
+    @media print {
+      body { background: rgb(68, 180, 255); }
+      .eyebrow, h1, .envelope-button, .hint, .letter, .qr-area .small, .print { display: none !important; }
+      .qr-area { border: 0; margin: 0; }
+      .qr-area h2 { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">HELLO, SN NICOLE!</div>
+    <h1>ALLA ADDA NAGLETTER KENKA</h1>
+
+    <button class="envelope-button" id="openLetter" aria-label="Open the letter">
+      <div class="envelope"><span class="heart">♥</span></div>
+    </button>
+    <p class="hint" id="hint">KITAM SIKA BAKA ADDA SURPRISE O HAHAHA</p>
+
+    <article class="letter" id="letter">
+      <h2>To my love,</h2>
+      <div class="letter-content" id="letterText">
+       I wouldn't know how to express my gratitude this time, but I'm grateful for what we have.
+
+There are times when we know how hard it is to talk. Times when neither of us knows how to express our heartaches, when one of us can barely breathe.
+
+But here we are, about to end another year again. Thank you for being there through all the moments I encounter. Thank you for being there even when I'm hard to be with.
+
+Thank you, hehe. Thank you for all the things I'm learning simply because you're there. There are lessons hidden deep within my heart that only you could have brought out.
+
+I love you so much!! :) I wish to spend every Christmas and year-end with you, cherishing every moment of triumph in our lives.
+
+Seasons may change, days may turn blue, and life may become hard, but at least I know I have someone who will always be there for me and for us.
+
+Beyond loving you, I see you, I appreciate you, and I'm grateful that I get to have you in my life.
+
+MWAAAA!
+    </div>
+      <div class="signoff">----<br><span id="signature">Macoy</span></div>
+    </article>
+
+    <section class="qr-area">
+      <h2>Your QR code</h2>
+      <div id="qrcode"></div>
+      <p class="small">Once this page is published online, this QR code points to this exact page.<br>
+      Keep the same website address when you update your letter.</p>
+      <button class="print" onclick="window.print()">Print QR code</button>
+    </section>
+  </main>
+
+  <!-- QRCode.js creates a QR code from this page's public URL. Internet is needed to load this library. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const openButton = document.getElementById("openLetter");
+    const letter = document.getElementById("letter");
+    const hint = document.getElementById("hint");
+
+    openButton.addEventListener("click", () => {
+      letter.classList.add("open");
+      hint.textContent = "A letter, written just for you. ♥";
+      letter.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // The QR is based on the current page URL. It will work for others after hosting online.
+    const pageUrl = window.location.href.split("#")[0];
+    if (window.QRCode && pageUrl.startsWith("http")) {
+      new QRCode(document.getElementById("qrcode"), {
+        text: pageUrl,
+        width: 190,
+        height: 190,
+        colorDark: "#513d42",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    } else {
+      document.getElementById("qrcode").textContent =
+        "Publish this page online to generate its shareable QR code.";
+    }
+  </script>
+</body>
+</html>
